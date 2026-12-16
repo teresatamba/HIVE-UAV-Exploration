@@ -34,46 +34,60 @@ The functionality of each autonomy module included in this framework:
 
 ---
 
-## ⚙️ II. Installation Guide
-
-This framework is designed and tested for **ROS Noetic** on **Ubuntu 20.04** 🐧.
-
-### 1. Prerequisites
-Ensure you have **ROS Noetic (Desktop-Full)** installed and sourced in your environment:
-```bash
-echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
-source ~/.bashrc
-```
-
 ### 2. Install System & ROS Dependencies
-Install the required OctoMap, MAVROS, and vision message packages along with GeographicLib datasets:
+
+Install all required ROS packages (**OctoMap**, **MAVROS**, **Vision Msgs**, **Gazebo ROS**, and **GeographicLib** datasets) along with `rosdep` to ensure every package dependency is satisfied:
+
 ```bash
+# Update package index
 sudo apt update
-sudo apt install -y ros-${ROS_DISTRO}-octomap* ros-${ROS_DISTRO}-mavros* ros-${ROS_DISTRO}-vision-msgs
-sudo bash /opt/ros/${ROS_DISTRO}/mavros/install_geographiclib_datasets.sh
-```
 
-### 3. Clone & Build the Workspace
-Create a Catkin workspace (if you don't have one already), clone the repository, and compile:
-```bash
-# Create Catkin workspace
-mkdir -p ~/catkin_ws/src
-cd ~/catkin_ws/src
+# Install core UAV, mapping, perception, and simulation packages
+sudo apt install -y \
+    ros-\${ROS_DISTRO}-octomap* \
+    ros-\${ROS_DISTRO}-mavros* \
+    ros-\${ROS_DISTRO}-vision-msgs \
+    ros-\${ROS_DISTRO}-gazebo-ros-pkgs \
+    ros-\${ROS_DISTRO}-gazebo-ros-control \
+    python3-rosdep \
+    build-essential \
+    git
 
-# Clone this repository (replace with your exact repository URL)
-git clone --recursive https://github.com
-
-# Build the workspace
-cd ~/catkin_ws
-catkin_make
-
-# Source the workspace and Gazebo environment
-echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
-echo "source ~/catkin_ws/src/TeTa-UAV-Autonomy/uav_simulator/gazeboSetup.bash" >> ~/.bashrc
-source ~/.bashrc
+# Install GeographicLib datasets (Required by MAVROS for global/local coordinate transforms)
+sudo bash /opt/ros/\${ROS_DISTRO}/mavros/install_geographiclib_datasets.sh
 ```
 
 ---
+
+### 3. Clone & Build the Workspace
+
+Create a Catkin workspace, clone this repository along with its submodules (`.gitmodules`), install any remaining package dependencies via `rosdep`, and compile:
+
+```bash
+# 1. Create and enter the Catkin workspace
+mkdir -p ~/catkin_ws/src
+cd ~/catkin_ws/src
+
+# 2. Clone this repository recursively (includes all submodules)
+git clone --recursive https://github.com
+
+# (Optional) If you already cloned without --recursive, run:
+# cd ~/catkin_ws/src/HIVE-UAV-Exploration && git submodule update --init --recursive
+
+# 3. Automatically install any missing ROS dependencies
+cd ~/catkin_ws
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
+
+# 4. Build the workspace
+catkin_make
+# Note: On machines with <= 8GB RAM, use `catkin_make -j2` to prevent memory overflow
+
+# 5. Source the workspace and Gazebo simulator environment permanently
+echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+echo "source ~/catkin_ws/src/HIVE-UAV-Exploration/uav_simulator/gazeboSetup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
 
 ## 🎮 III. Run Autonomy DEMO
 
