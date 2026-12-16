@@ -1,3 +1,10 @@
+
+[![release](https://shields.io)](https://github.com)
+[![Ubuntu 20.04 ROS Noetic](https://shields.io)](https://ubuntu.com)
+[![License](https://shields.io)](https://github.com)
+[![platform](https://shields.io)](https://github.com)
+[![platform](https://shields.io)](https://github.com)
+
 Welcome to **HIVE-UAV Exploration**, a modular autonomy stack for unmanned aerial vehicles 🛸. It combines simulation, sensing, 3D mapping, path planning, and flight control for autonomous navigation and unknown-space exploration.
 
 👩‍💻 **Author:** Teresa Tamba  
