@@ -7,20 +7,19 @@
 
 Welcome to **HIVE-UAV Exploration**, a modular autonomy stack for unmanned aerial vehicles 🛸. It combines simulation, sensing, 3D mapping, path planning, and flight control for autonomous navigation and unknown-space exploration.
 
-👩‍💻 **Author:** Teresa Tamba  
-📧 **Contact:** t113999409@ntut.edu.tw  
+**Author:** Teresa Tamba, National Taipei University of Technology (NTUT)  
+**Contact:** t113999409@ntut.edu.tw  
 
-If this project helps your research or development, please consider leaving a ⭐️ on GitHub!
+If this project helps your research, please consider giving us a ⭐ on GitHub!
 
----
+## News
+* **2026-12-16:** Initial release of the simulation environment and autonomous navigation framework.
 
-## 📑 Table of Contents
+## Table of Contents
 1. [The Autonomy Modules Introduction](#i-the-autonomy-modules-introduction)
 2. [Installation Guide](#ii-installation-guide)
 3. [Run Autonomy DEMO](#iii-run-autonomy-demo)
 4. [Simulation](#iv-simulation)
-
----
 
 ## 🧩 I. The Autonomy Modules Introduction
 
