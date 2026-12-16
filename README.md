@@ -18,7 +18,7 @@ If this project helps your research or development, please consider leaving a тн
 1. [The Autonomy Modules Introduction](#i-the-autonomy-modules-introduction)
 2. [Installation Guide](#ii-installation-guide)
 3. [Run Autonomy DEMO](#iii-run-autonomy-demo)
-4. [Simulation & Real Flight](#iv-simulation--real-flight)
+4. [Simulation](#iv-simulation)
 
 ---
 
