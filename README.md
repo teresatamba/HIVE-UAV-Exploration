@@ -1,11 +1,9 @@
-# 🚁 TeTa UAV Autonomy Framework
+Welcome to **HIVE-UAV Exploration**, a modular autonomy stack for unmanned aerial vehicles 🛸. It combines simulation, sensing, 3D mapping, path planning, and flight control for autonomous navigation and unknown-space exploration.
 
-Welcome to **HIVE-UAV Exploration**, a versatile and modular framework for autonomous unmanned aerial vehicles (UAVs) 🛸. This framework comprises distinct components (simulator, perception, mapping, planning, and control) to achieve autonomous navigation, unknown exploration, and target inspection.
+👩‍💻 **Author:** Teresa Tamba  
+📧 **Contact:** t113999409@ntut.edu.tw  
 
-👩‍💻 **Author**: Teresa Tamba  
-📧 **Contact Email**: t113999409@ntut.edu.tw  
-
-If you find this work helpful, kindly show your support by giving us a free ⭐️!
+If this project helps your research or development, please consider leaving a ⭐️ on GitHub!
 
 ---
 
@@ -19,126 +17,118 @@ If you find this work helpful, kindly show your support by giving us a free ⭐�
 
 ## 🧩 I. The Autonomy Modules Introduction
 
-The functionality of each autonomy module included in this framework:
+Core packages inside this workspace:
 
-- 🚀 **`autonomous_flight`**: The high-level autonomous flight package integrating perception, mapping, planning, and control for various missions.
-- 🗺️ **`global_planner`**: The global waypoint and frontier-based exploration planner library for autonomous robots.
-- 🧭 **`local_planner`**: The local trajectory generation and real-time obstacle avoidance planner library.
-- 🧱 **`map_manager`**: The 3D occupancy and ESDF volumetric mapping library for autonomous navigation.
-- 👁️ **`onboard_detector`**: The dynamic obstacle detection and multi-object tracking algorithm using depth/LiDAR sensors.
-- 🖥️ **`remote_control`**: The RViz configurations, interactive goal markers, and launch files for visualization and mission monitoring.
-- ⏱️ **`time_optimizer`**: The optimal trajectory time-allocation library ensuring smooth and dynamically feasible flight.
-- 🎯 **`tracking_controller`**: The nonlinear trajectory tracking controller (position, velocity, and attitude) for quadrotors.
-- 🛤️ **`trajectory_planner`**: The B-spline and polynomial trajectory optimization library.
-- 🎮 **`uav_simulator`**: The lightweight Gazebo/ROS-based physics and sensor simulator for UAVs.
+- 🚀 **`autonomous_flight`**: Coordinates sensing, mapping, planning, and control for mission execution.
+- 🗺️ **`global_planner`**: Computes high-level waypoints and frontier goals for unknown exploration.
+- 🧭 **`local_planner`**: Generates short-horizon trajectories with real-time obstacle avoidance.
+- 🧱 **`map_manager`**: Builds 3D occupancy grids and Euclidean Signed Distance Fields (ESDF).
+- 👁️ **`onboard_detector`**: Tracks moving obstacles using depth cameras or LiDAR data.
+- 🖥️ **`remote_control`**: Provides RViz layouts, goal markers, and visualization launch files.
+- ⏱️ **`time_optimizer`**: Allocates smooth, dynamically feasible time profiles along paths.
+- 🎯 **`tracking_controller`**: Executes position, velocity, and attitude tracking on quadrotors.
+- 🛤️ **`trajectory_planner`**: Optimizes continuous B-spline and polynomial flight trajectories.
+- 🎮 **`uav_simulator`**: Runs lightweight Gazebo and ROS physics simulations for UAV testing.
 
 ---
 
-### 2. Install System & ROS Dependencies
+## ⚙️ II. Installation Guide
 
-Install all required ROS packages (**OctoMap**, **MAVROS**, **Vision Msgs**, **Gazebo ROS**, and **GeographicLib** datasets) along with `rosdep` to ensure every package dependency is satisfied:
+Tested on **Ubuntu 20.04 LTS** with **ROS Noetic** 🐧.
 
+### 1. Prerequisites
+Verify that **ROS Noetic (Desktop-Full)** is installed and sourced in your terminal:
 ```bash
-# Update package index
-sudo apt update
+echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
 
-# Install core UAV, mapping, perception, and simulation packages
+### 2. Install System & ROS Dependencies
+Install OctoMap, MAVROS, Gazebo ROS packages, build tools, and GeographicLib datasets:
+```bash
+sudo apt update
 sudo apt install -y \
-    ros-\${ROS_DISTRO}-octomap* \
-    ros-\${ROS_DISTRO}-mavros* \
-    ros-\${ROS_DISTRO}-vision-msgs \
-    ros-\${ROS_DISTRO}-gazebo-ros-pkgs \
-    ros-\${ROS_DISTRO}-gazebo-ros-control \
+    ros-${ROS_DISTRO}-octomap* \
+    ros-${ROS_DISTRO}-mavros* \
+    ros-${ROS_DISTRO}-vision-msgs \
+    ros-${ROS_DISTRO}-gazebo-ros-pkgs \
+    ros-${ROS_DISTRO}-gazebo-ros-control \
     python3-rosdep \
     build-essential \
     git
 
-# Install GeographicLib datasets (Required by MAVROS for global/local coordinate transforms)
-sudo bash /opt/ros/\${ROS_DISTRO}/mavros/install_geographiclib_datasets.sh
+sudo bash /opt/ros/${ROS_DISTRO}/mavros/install_geographiclib_datasets.sh
 ```
 
----
-
 ### 3. Clone & Build the Workspace
-
-Create a Catkin workspace, clone this repository along with its submodules (`.gitmodules`), install any remaining package dependencies via `rosdep`, and compile:
-
+Create a Catkin workspace, clone this repository with its submodules, resolve dependencies, and compile:
 ```bash
-# 1. Create and enter the Catkin workspace
 mkdir -p ~/catkin_ws/src
 cd ~/catkin_ws/src
 
-# 2. Clone this repository recursively (includes all submodules)
 git clone --recursive https://github.com
 
-# (Optional) If you already cloned without --recursive, run:
-# cd ~/catkin_ws/src/HIVE-UAV-Exploration && git submodule update --init --recursive
-
-# 3. Automatically install any missing ROS dependencies
 cd ~/catkin_ws
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y
 
-# 4. Build the workspace
 catkin_make
-# Note: On machines with <= 8GB RAM, use `catkin_make -j2` to prevent memory overflow
+# Tip: Use `catkin_make -j2` on systems with 8 GB RAM or less
 
-# 5. Source the workspace and Gazebo simulator environment permanently
 echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
 echo "source ~/catkin_ws/src/HIVE-UAV-Exploration/uav_simulator/gazeboSetup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
 
+---
+
 ## 🎮 III. Run Autonomy DEMO
 
-Follow these steps to launch the autonomous navigation and unknown exploration demo in simulation. Open **three separate terminal tabs** and run the following commands:
+Open **three separate terminal tabs** to run the simulation demo:
 
-1. **Terminal 1 — Launch the UAV Gazebo Simulator:**
+1. **Terminal 1 — Start Gazebo Simulator:**
    ```bash
    roslaunch uav_simulator start.launch
    ```
 
-2. **Terminal 2 — Launch RViz Visualization:**
+2. **Terminal 2 — Open RViz Visualizer:**
    ```bash
    roslaunch remote_control dynamic_navigation_rviz.launch
    ```
 
-3. **Terminal 3 — Launch Autonomous Flight Node:**
-   * **For Dynamic Obstacle Avoidance & Goal Navigation:**
+3. **Terminal 3 — Start Autonomous Flight:**
+   * **Goal navigation & dynamic obstacle avoidance:**
      ```bash
      roslaunch autonomous_flight dynamic_navigation.launch
      ```
-   * **For Autonomous Unknown Environment Exploration:**
+   * **Autonomous exploration in unknown environments:**
      ```bash
      roslaunch autonomous_flight dynamic_exploration.launch
      ```
 
-> **💡 Tip:** Once RViz opens and the drone hovers at its takeoff altitude, use the **2D Nav Goal** tool in the top toolbar to click and drag a target waypoint on the map.
+> **💡 Tip:** Once the UAV hovers in RViz, select **2D Nav Goal** from the top toolbar and click-drag on the map to assign a destination.
 
 ---
 
 ## 🛸 IV. Simulation & Real Flight
 
-This framework supports seamless switching between **Gazebo Simulation** and **Real-World Hardware Deployment** (e.g., Pixhawk/PX4 with an onboard companion computer such as NVIDIA Jetson or Intel NUC).
+Switch seamlessly between **Gazebo Simulation** and **Physical Hardware** (Pixhawk/PX4 paired with an onboard computer such as NVIDIA Jetson or Intel NUC).
 
-### 🔄 Switching Modes
-Navigate to the `autonomous_flight` package to switch between branches or configuration profiles:
+### 🔄 Switching Branches
 ```bash
-cd ~/catkin_ws/src/TeTa-UAV-Autonomy/autonomous_flight
-git checkout simulation   # For Gazebo simulation
+cd ~/catkin_ws/src/HIVE-UAV-Exploration/autonomous_flight
+git checkout simulation   # Gazebo simulation mode
 # OR
-git checkout real_flight  # For physical UAV deployment
+git checkout real_flight  # Real-world hardware mode
 ```
 
-### Checklist for Real-World Flight
-Before deploying on a physical drone, verify the following configurations inside `autonomous_flight/cfg/` and `tracking_controller/cfg/`:
+### Checklist Before Real-World Flight
+Review and tune the following settings in `autonomous_flight/cfg/` and `tracking_controller/cfg/`:
 
-| Component | Configuration File / Parameter | Description |
-| :--- | :--- | :--- |
-| **Flight Controller** | `mavros/px4.launch` (`fcu_url`) | Verify serial port (`/dev/ttyACM0` or `/dev/ttyTHS1`) and baudrate (`921600`). |
-| **State Estimation** | `odom_topic` | Remap to your VIO/SLAM odometry topic (e.g., `/vins_estimator/imu_propagate` or `/mavros/local_position/odom`). |
-| **Depth Sensor** | `depth_image_topic` | Match your onboard RGB-D camera topic (e.g., Intel RealSense `/camera/depth/image_rect_raw`). |
-| **Safety Geofence** | `map_size_x`, `map_size_y`, `map_size_z` | Set strict bounding box limits for your indoor/outdoor flight test area. |
-| **Controller Gains** | `tracking_controller` PID/geometric gains | Tune thrust hover percentage (`hover_thrust`) and velocity/position gains safely. |
+- **Flight Controller (`mavros/px4.launch`):** Confirm `fcu_url` serial port (e.g., `/dev/ttyACM0` or `/dev/ttyTHS1`) and baudrate (`921600`).
+- **Odometry Input (`odom_topic`):** Point to your VIO/SLAM or FCU odometry topic (e.g., `/vins_estimator/imu_propagate`).
+- **Depth Camera (`depth_image_topic`):** Match your onboard RGB-D topic (e.g., `/camera/depth/image_rect_raw`).
+- **Flight Boundaries (`map_size_x/y/z`):** Restrict workspace bounds to match your physical flight arena.
+- **Controller Tuning (`tracking_controller`):** Calibrate `hover_thrust` and position/velocity gains gradually.
 
-> **⚠️ Safety Warning:** Always test new parameter configurations in Gazebo simulation first, keep a manual RC transmitter ready to switch back to **Position/Stabilize** mode at any time, and conduct initial real-flight tests in a netted flight arena.
+> **⚠️ Safety Note:** Validate every parameter change in Gazebo first, keep a manual RC transmitter active for instant override, and perform initial hardware flights inside a netted testing cage.
