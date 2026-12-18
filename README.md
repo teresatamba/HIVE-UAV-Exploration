@@ -147,7 +147,6 @@ The following demonstrations showcase the full **HIVE-UAV Exploration** performa
 
 https://github.com/user-attachments/assets/dbd3f53b-66e8-4ad0-b284-f632b82ed611
 
-!-- Drag & drop video .mp4 Static Maze (With Constraints) Anda di baris kosong ini -->
 
 <p align="center">
   <em>
