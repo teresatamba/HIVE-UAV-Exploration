@@ -117,52 +117,86 @@ Open **three separate terminal tabs** to run the simulation demo:
 
 > **💡 Tip:** Once the UAV hovers in RViz, select **2D Nav Goal** from the top toolbar and click-drag on the map to assign a destination.
 
-### 📹 Simulation Benchmark Demos (Baseline Ablation)
-
-The following demonstrations illustrate the **baseline exploration behavior** across three static 3D environments **before** integrating the **Visibility Constraint** into the *Guided Kinodynamic Local Planner* and **Curiosity-driven Information Gain** into the *Zero-Shot Global Path Planner*:
-
-#### 1. Static Maze (30 × 40 × 2 m³)
-<!-
-
-https://github.com/user-attachments/assets/5fe34d51-a4eb-490e-b955-1fea5326b14d
-
-- Drag & drop video .mp4 Static Maze Anda tepat di bawah baris ini -->
-
-<p align="center">
-  <em>
-    <strong>Figure 1: Baseline exploration in the Static Maze environment</strong> (blind corners & narrow hallways) <strong>before</strong> integrating the <strong>Visibility Constraint</strong> into the Guided Kinodynamic Local Planner and <strong>Curiosity-driven Information Gain</strong> into the Zero-Shot Global Path Planner.
-  </em>
-</p>
-
-#### 2. Dynamic Colonnade (32 × 15 × 2 m³)
-<!-- 
-
-https://github.com/user-attachments/assets/ed66f132-b392-45b5-9937-6027d2bdd9ea
-
-https://github.com/user-attachments/assets/de071fca-73dd-4776-a0a0-f541094ca102
-
-Drag & drop video .mp4 Static Colonnade Anda tepat di bawah baris ini -->
-
-<p align="center">
-  <em>
-    <strong>Figure 2: Baseline exploration in the Static Colonnade environment</strong> (dense pillars & severe occlusions) <strong>before</strong> integrating the <strong>Visibility Constraint</strong> into the Guided Kinodynamic Local Planner and <strong>Curiosity-driven Information Gain</strong> into the Zero-Shot Global Path Planner.
-  </em>
-</p>
-
-#### 3. Dynamic Underground Tunnel (40 × 10 × 5 m³)
-<!-- 
-
-https://github.com/user-attachments/assets/4a25444c-8650-4ae7-b0df-43eb474109a5
-
-Drag & drop video .mp4 Static Underground Tunnel Anda tepat di bawah baris ini -->
-
-<p align="center">
-  <em>
-    <strong>Figure 3: Baseline exploration in the Static Underground Tunnel environment</strong> (multi-height obstacles & 3D Z-axis flight) <strong>before</strong> integrating the <strong>Visibility Constraint</strong> into the Guided Kinodynamic Local Planner and <strong>Curiosity-driven Information Gain</strong> into the Zero-Shot Global Path Planner.
-  </em>
-</p>
+### 📹 Simulation Benchmark Demos
 
 ---
+
+#### Part 1: Baseline Ablation (Without Visibility Constraint & Curiosity-Driven Gain)
+The following baseline demonstrations show the exploration behavior across **Static Maze**, **Colonnade**, and **Underground Tunnel** **before** integrating the **Visibility Constraint** into the *Guided Kinodynamic Local Planner* and **Curiosity-driven Information Gain** into the *Zero-Shot Global Path Planner*:
+
+* **1a. Baseline — Static Maze (30 × 40 × 2 m³)**
+
+
+
+https://github.com/user-attachments/assets/76c25817-3106-4590-8a99-4fc65c7ac4c5
+
+
+
+<p align="center">
+  <em>
+    <strong>Video 1a: Baseline Static Maze</strong> (blind corners & narrow hallways) <strong>before</strong> adding Visibility Constraint (Local Planner) and Curiosity-driven Information Gain (Global Planner).
+  </em>
+</p>
+
+
+#### Part 2: Proposed Framework (With Visibility Constraint & Curiosity-Driven Gain)
+The following demonstrations showcase the full **HIVE-UAV Exploration** performance **after** integrating the **Visibility Constraint** into the *Guided Kinodynamic Local Planner* and **Curiosity-driven Information Gain** into the *Zero-Shot Global Path Planner*:
+
+* **2. Static Maze (30 × 40 × 2 m³)**
+
+
+https://github.com/user-attachments/assets/dbd3f53b-66e8-4ad0-b284-f632b82ed611
+
+!-- Drag & drop video .mp4 Static Maze (With Constraints) Anda di baris kosong ini -->
+
+<p align="center">
+  <em>
+    <strong>Video 2: Proposed HIVE-UAV Exploration in Static Maze</strong> with Visibility-Constrained Guided Kinodynamic Local Planning and Curiosity-driven Zero-Shot Global Path Planning.
+  </em>
+</p>
+
+* **3. Dynamic Maze (30 × 40 × 2 m³)**
+
+
+
+https://github.com/user-attachments/assets/fe285d26-a18e-4e9e-bef3-93155b9c9843
+
+<!-- Drag & drop video .mp4 Dynamic Maze Anda di baris kosong ini -->
+
+<p align="center">
+  <em>
+    <strong>Video 3: Proposed HIVE-UAV Exploration in Dynamic Maze</strong> navigating blind corners while avoiding moving pedestrians in real time.
+  </em>
+</p>
+
+* **4. Dynamic Colonnade (32 × 15 × 2 m³)**
+
+
+
+https://github.com/user-attachments/assets/522bd55a-bb9b-47d9-8329-6c60eb3756cd
+
+<!-- Drag & drop video .mp4 Dynamic Colonnade Anda di baris kosong ini -->
+
+<p align="center">
+  <em>
+    <strong>Video 4: Proposed HIVE-UAV Exploration in Dynamic Colonnade</strong> handling dense pillars, severe occlusions, and dynamic obstacles.
+  </em>
+</p>
+
+* **5. Underground Tunnel (40 × 10 × 5 m³)**
+
+
+
+https://github.com/user-attachments/assets/f869b75d-a8df-4340-8325-c2a6a2307731
+
+<!-- Drag & drop video .mp4 Underground Tunnel Anda di baris kosong ini -->
+
+<p align="center">
+  <em>
+    <strong>Video 5: Proposed HIVE-UAV Exploration in Underground Tunnel</strong> performing full 3D Z-axis navigation around multi-height obstacles (0.5–4.5 m).
+  </em>
+</p>
+
 
 ## 🛸 IV. Simulation
 
