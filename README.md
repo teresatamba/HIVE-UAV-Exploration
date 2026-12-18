@@ -1,9 +1,10 @@
+# TeTa UAV Autonomy Framework
 
-[![release](https://img.shields.io/badge/%E2%80%A2%20release-v1.0-blue)](https://github.com/teresatamba/HIVE-UAV-Exploration)
-[![Ubuntu 20.04 ROS Noetic](URL_GAMBAR_2)](URL_TUJUAN_2)
-[![License](URL_GAMBAR_3)](URL_TUJUAN_3)
-[![platform](URL_GAMBAR_4)](URL_TUJUAN_4)
-[![platform](URL_GAMBAR_5)](URL_TUJUAN_5)
+[![release](https://img.shields.io/badge/%E2%80%A2%20release-v1.0-blue)](https://github.com)
+[![Ubuntu 20.04 ROS Noetic](https://shields.io)](https://ubuntu.com)
+[![License](https://shields.io)](https://github.com)
+[![platform](https://shields.io)](https://github.com/teresatamba/HIVE-UAV-Exploration)
+[![platform](https://shields.io)](https://github.com/teresatamba/HIVE-UAV-Exploration)
 
 Welcome to **HIVE-UAV Exploration**, a modular autonomy stack for unmanned aerial vehicles 🛸. It combines simulation, sensing, 3D mapping, path planning, and flight control for autonomous navigation and unknown-space exploration.
 
@@ -20,6 +21,8 @@ If this project helps your research, please consider giving us a ⭐ on GitHub!
 2. [Installation Guide](#ii-installation-guide)
 3. [Run Autonomy DEMO](#iii-run-autonomy-demo)
 4. [Simulation](#iv-simulation)
+
+---
 
 ## 🧩 I. The Autonomy Modules Introduction
 
@@ -114,27 +117,66 @@ Open **three separate terminal tabs** to run the simulation demo:
 
 > **💡 Tip:** Once the UAV hovers in RViz, select **2D Nav Goal** from the top toolbar and click-drag on the map to assign a destination.
 
+### 📹 Simulation Benchmark Demos (Baseline Ablation)
+
+The following demonstrations illustrate the **baseline exploration behavior** across three static 3D environments **before** integrating the **Visibility Constraint** into the *Guided Kinodynamic Local Planner* and **Curiosity-driven Information Gain** into the *Zero-Shot Global Path Planner*:
+
+#### 1. Static Maze (30 × 40 × 2 m³)
+<!-
+
+https://github.com/user-attachments/assets/5fe34d51-a4eb-490e-b955-1fea5326b14d
+
+- Drag & drop video .mp4 Static Maze Anda tepat di bawah baris ini -->
+
+<p align="center">
+  <em>
+    <strong>Figure 1: Baseline exploration in the Static Maze environment</strong> (blind corners & narrow hallways) <strong>before</strong> integrating the <strong>Visibility Constraint</strong> into the Guided Kinodynamic Local Planner and <strong>Curiosity-driven Information Gain</strong> into the Zero-Shot Global Path Planner.
+  </em>
+</p>
+
+#### 2. Dynamic Colonnade (32 × 15 × 2 m³)
+<!-- 
+
+https://github.com/user-attachments/assets/ed66f132-b392-45b5-9937-6027d2bdd9ea
+
+https://github.com/user-attachments/assets/de071fca-73dd-4776-a0a0-f541094ca102
+
+Drag & drop video .mp4 Static Colonnade Anda tepat di bawah baris ini -->
+
+<p align="center">
+  <em>
+    <strong>Figure 2: Baseline exploration in the Static Colonnade environment</strong> (dense pillars & severe occlusions) <strong>before</strong> integrating the <strong>Visibility Constraint</strong> into the Guided Kinodynamic Local Planner and <strong>Curiosity-driven Information Gain</strong> into the Zero-Shot Global Path Planner.
+  </em>
+</p>
+
+#### 3. Dynamic Underground Tunnel (40 × 10 × 5 m³)
+<!-- 
+
+https://github.com/user-attachments/assets/4a25444c-8650-4ae7-b0df-43eb474109a5
+
+Drag & drop video .mp4 Static Underground Tunnel Anda tepat di bawah baris ini -->
+
+<p align="center">
+  <em>
+    <strong>Figure 3: Baseline exploration in the Static Underground Tunnel environment</strong> (multi-height obstacles & 3D Z-axis flight) <strong>before</strong> integrating the <strong>Visibility Constraint</strong> into the Guided Kinodynamic Local Planner and <strong>Curiosity-driven Information Gain</strong> into the Zero-Shot Global Path Planner.
+  </em>
+</p>
+
 ---
 
-## 🛸 IV. Simulation & Real Flight
+## 🛸 IV. Simulation
 
-Switch seamlessly between **Gazebo Simulation** and **Physical Hardware** (Pixhawk/PX4 paired with an onboard computer such as NVIDIA Jetson or Intel NUC).
+This framework includes a lightweight Gazebo and ROS simulation environment (`uav_simulator`) for testing autonomous navigation and unknown-space exploration safely.
 
-### 🔄 Switching Branches
+### 🔄 Switch to Simulation Branch
+Ensure the `autonomous_flight` package is checked out to the `simulation` branch:
 ```bash
 cd ~/catkin_ws/src/HIVE-UAV-Exploration/autonomous_flight
-git checkout simulation   # Gazebo simulation mode
-# OR
-git checkout real_flight  # Real-world hardware mode
+git checkout simulation
 ```
 
-### Checklist Before Real-World Flight
-Review and tune the following settings in `autonomous_flight/cfg/` and `tracking_controller/cfg/`:
-
-- **Flight Controller (`mavros/px4.launch`):** Confirm `fcu_url` serial port (e.g., `/dev/ttyACM0` or `/dev/ttyTHS1`) and baudrate (`921600`).
-- **Odometry Input (`odom_topic`):** Point to your VIO/SLAM or FCU odometry topic (e.g., `/vins_estimator/imu_propagate`).
-- **Depth Camera (`depth_image_topic`):** Match your onboard RGB-D topic (e.g., `/camera/depth/image_rect_raw`).
-- **Flight Boundaries (`map_size_x/y/z`):** Restrict workspace bounds to match your physical flight arena.
-- **Controller Tuning (`tracking_controller`):** Calibrate `hover_thrust` and position/velocity gains gradually.
-
-> **⚠️ Safety Note:** Validate every parameter change in Gazebo first, keep a manual RC transmitter active for instant override, and perform initial hardware flights inside a netted testing cage.
+### ⚙️ Simulation World & Sensor Configuration
+You can customize the simulated environment, quadrotor dynamics, and onboard sensors inside `uav_simulator`:
+- **Worlds (`uav_simulator/worlds/`):** Choose between Static Maze, Colonnade, Underground Tunnel, or Office benchmark environments.
+- **Sensor Plugins (`uav_simulator/urdf/`):** Adjust RGB-D camera resolution, depth range, and LiDAR scan rates.
+- **Environment Setup (`gazeboSetup.bash`):** Automatically exports Gazebo model and plugin paths when sourced in `~/.bashrc`.
