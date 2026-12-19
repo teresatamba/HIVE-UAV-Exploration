@@ -1,5 +1,5 @@
 # HIVE: Hierarchical Perception-Driven UAV Exploration
-[![Releases](https://shields.io)](https://github.com)
+[![release](https://img.shields.io/badge/%E2%80%A2%20release-v1.0-blue)](https://github.com)
 [![Noetic Ubuntu 20.04](https://shields.io)](https://ubuntu.com)
 [![license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com)
 [![Linux platform](https://img.shields.io/badge/platform-linux--64-orange.svg)](https://ubuntu.com)
