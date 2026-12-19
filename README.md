@@ -1,10 +1,10 @@
 # HIVE: Hierarchical Perception-Driven UAV Exploration
+
 [![release](https://img.shields.io/badge/%E2%80%A2%20release-v1.0-blue)](https://github.com)
-[![Noetic Ubuntu 20.04](https://shields.io)](https://ubuntu.com)
+[![Noetic Ubuntu 20.04](https://github.com/teresatamba/HIVE-UAV-Exploration/actions/workflows/Ubuntu20.04-build.yaml/badge.svg)](https://ubuntu.com)
 [![license](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com)
 [![Linux platform](https://img.shields.io/badge/platform-linux--64-orange.svg)](https://ubuntu.com)
-[![Linux platform](https://shields.io)](https://ubuntu.com)
-
+[![Linux platform](https://img.shields.io/badge/platform-linux--arm-brown.svg)](https://ubuntu.com)
 
 Welcome to **HIVE-UAV Exploration**, a modular autonomy stack for unmanned aerial vehicles 🛸. It combines simulation, sensing, 3D mapping, path planning, and flight control for autonomous navigation and unknown-space exploration.
 
