@@ -1,4 +1,5 @@
-# TeTa UAV Autonomy Framework
+# HIVE: Hierarchical Perception-Driven UAV
+Exploration
 
 [![release](https://img.shields.io/badge/%E2%80%A2%20release-v1.0-blue)](https://github.com)
 [![Ubuntu 20.04 ROS Noetic](https://shields.io)](https://ubuntu.com)
