@@ -173,7 +173,7 @@ https://github.com/user-attachments/assets/fe285d26-a18e-4e9e-bef3-93155b9c9843
 
 
 
-https://github.com/user-attachments/assets/522bd55a-bb9b-47d9-8329-6c60eb3756cd
+https://github.com/user-attachments/assets/92786578-3d38-4441-8e81-77d9e65997cb
 
 <!-- Drag & drop video .mp4 Dynamic Colonnade Anda di baris kosong ini -->
 
@@ -187,7 +187,7 @@ https://github.com/user-attachments/assets/522bd55a-bb9b-47d9-8329-6c60eb3756cd
 
 
 
-https://github.com/user-attachments/assets/f869b75d-a8df-4340-8325-c2a6a2307731
+https://github.com/user-attachments/assets/f2c44505-1e66-4927-bf39-e62b59ddbef1
 
 <!-- Drag & drop video .mp4 Underground Tunnel Anda di baris kosong ini -->
 
