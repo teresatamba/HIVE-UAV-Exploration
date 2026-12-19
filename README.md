@@ -21,6 +21,7 @@ If this project helps your research, please consider giving us a ⭐ on GitHub!
 2. [Installation Guide](#ii-installation-guide)
 3. [Run Autonomy DEMO](#iii-run-autonomy-demo)
 4. [Simulation](#iv-simulation)
+5. [Write at the End](#v-write-at-the-end)
 
 ---
 
@@ -213,3 +214,12 @@ You can customize the simulated environment, quadrotor dynamics, and onboard sen
 - **Worlds (`uav_simulator/worlds/`):** Choose between Static Maze, Colonnade, Underground Tunnel, or Office benchmark environments.
 - **Sensor Plugins (`uav_simulator/urdf/`):** Adjust RGB-D camera resolution, depth range, and LiDAR scan rates.
 - **Environment Setup (`gazeboSetup.bash`):** Automatically exports Gazebo model and plugin paths when sourced in `~/.bashrc`.
+
+
+---
+
+## ✍️ V. Write at the End
+
+This repository concludes my graduate research work at **National Taipei University of Technology (NTUT)**, and I would like to share it to contribute to the autonomous UAV research community. At the beginning, I truly felt the frustration as an autonomous robotics researcher due to the lack of a comprehensive, modular development framework. As a result, I hope this codebase provides fellow researchers with an accessible and easy-to-understand platform, allowing them to focus on algorithm and theory design rather than building the entire software pipeline from scratch. 
+
+Meanwhile, this research and the developed framework are continuously evolving and can be further improved; thus, I am actively looking for collaborators in research and development to advance aerial robot autonomy. Please don't hesitate to reach out via email (`t113999409@ntut.edu.tw`) for potential collaboration!
